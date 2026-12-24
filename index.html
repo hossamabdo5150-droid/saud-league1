@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دوري مركز شباب سعود | المنصة الرسمية للجماهير</title>
+    <meta name="description" content="المنصة الرسمية لجماهير دوري مركز شباب سعود - على روح الشهيد محمد عماد جبر. احجز تذكرتك، ادخل القرعة، توقع النتائج وتصدر الترتيب!">
+    <meta name="theme-color" content="#050914">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خطوط عربية رياضية عالمية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Firebase Realtime Database SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        // رابط قاعدة البيانات المباشرة لمنصة دوري مركز شباب سعود
+        window.FIREBASE_DB_URL = "https://saud-lwague-default-rtdb.firebaseio.com";
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Changa', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-dark: #050914;
+            --card-bg: rgba(13, 21, 39, 0.88);
+            --gold: #f59e0b;
+            --gold-light: #fde047;
+            --emerald: #10b981;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.17), transparent 46%),
+                radial-gradient(circle at 12% 28%, rgba(16, 185, 129, 0.10), transparent 42%),
+                radial-gradient(circle at 88% 30%, rgba(37, 99, 235, 0.13), transparent 46%);
+            background-attachment: fixed;
+        }
+        .font-display { font-family: 'Changa', 'Cairo', sans-serif; }
+        .gold-text {
+            background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .egypt-bar {
+            background: linear-gradient(90deg, #ce1126 0%, #ce1126 33.33%, #ffffff 33.33%, #ffffff 66.66%, #000000 66.66%, #000000 100%);
+        }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+        }
+        .glass-card-gold {
+            background: linear-gradient(145deg, rgba(24, 34, 58, 0.95) 0%, rgba(11, 17, 32, 0.97) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            box-shadow: 0 0 38px rgba(245, 158, 11, 0.13), 0 20px 40px -15px rgba(0, 0, 0, 0.78);
+        }
+        .stadium-grid {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.024) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.024) 1px, transparent 1px);
+        }
+        .ticket-shell {
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #0c1425 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.58);
+        }
+        .ticket-notch-l, .ticket-notch-r {
+            position: absolute;
+            top: 58%;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #050914;
+            border: 1.5px solid rgba(251, 191, 36, 0.48);
+            z-index: 5;
+        }
+        .ticket-notch-l { left: -12px; }
+        .ticket-notch-r { right: -12px; }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); border-color: rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 0 26px 2px rgba(251, 191, 36, 0.28); border-color: rgba(253, 224, 71, 0.95); }
+        }
+        .animate-gold-glow { animation: pulseGold 2.6s infinite; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.35s ease-out forwards; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070c18; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between stadium-grid">
+
+    <!-- شريط علم مصر العلوي -->
+    <div class="w-full h-1.5 egypt-bar sticky top-0 z-50"></div>
+
+    <!-- تنبيه متصفح فيسبوك الداخلي -->
+    <div id="fbBrowserTip" class="hidden bg-amber-500/15 border-b border-amber-400/30 px-4 py-2 text-center text-[11px] sm:text-xs text-amber-200 flex items-center justify-center gap-2">
+        <span>💡 لبقاء حسابك مفتوحاً دائماً دون إعادة دخول: اضغط على <strong>(⋮)</strong> بالأعلى واختر <strong>«فتح في Chrome»</strong></span>
+        <button type="button" onclick="document.getElementById('fbBrowserTip').classList.add('hidden')" class="text-amber-400 font-black px-2">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- الهيدر الرسمي العالمي -->
+    <!-- ===================================================================== -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-3 text-center">
+        <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-400/30 px-4 py-1.5 rounded-full mb-3 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+            </span>
+            <span class="text-[11px] sm:text-xs font-bold text-amber-300">على روح الشهيد البطل / محمد عماد جبر (في الجنة بإذن الله)</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold gold-text tracking-tight leading-tight">
+            دوري مركز شباب سعود
+        </h1>
+        <p class="text-slate-300/90 text-xs sm:text-sm max-w-xl mx-auto mt-1.5">
+            المنصة الرسمية للجماهير — حساب شخصي واحد، تذكرة إلكترونية للقرعة، وتوقعات مباشرة بالأهداف حتى النهائي
+        </p>
+
+        <!-- شارة المركز الإعلامي + حالة الاتصال المباشر -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <div class="inline-flex items-center gap-2 bg-slate-900/95 border border-amber-400/40 px-3.5 py-1.5 rounded-full shadow">
+                <span class="text-amber-400 text-sm">🎙️</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-white">المركز الإعلامي: <span class="text-amber-400">د. حسام عبدالرحمن</span></span>
+            </div>
+            <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 bg-amber-950/70 border border-amber-500/40 px-3 py-1.5 rounded-full text-[11px] font-bold text-amber-300 transition-all">
+                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="syncStatusText">جاري الاتصال بالمنصة...</span>
+            </div>
+        </div>
+
+        <!-- شريط الموعد الديناميكي -->
+        <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-slate-900/90 border border-slate-800 px-4 py-2 rounded-2xl text-[11px] sm:text-xs shadow-lg">
+            <span class="text-amber-400 font-extrabold">📅 <span id="headerEventTitle">مباراة السوبر والافتتاح</span>: <span id="headerEventDate">الجمعة 18/12/2026</span></span>
+            <span class="text-slate-700 hidden sm:inline">|</span>
+            <span class="text-emerald-400 font-extrabold">🕒 <span id="headerEventTime">الساعة 3 عصرًا</span></span>
+            <span class="text-slate-700 hidden sm:inline">|</span>
+            <span class="text-slate-200 font-bold">📍 <span id="headerEventVenue">ملعب مركز شباب سعود</span></span>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- بوابة تسجيل الدخول وإنشاء الحساب (إجبارية لكل مشجع عند الدخول) -->
+    <!-- ===================================================================== -->
+    <section id="authGateSection" class="flex-1 w-full max-w-md mx-auto px-4 py-4 flex flex-col justify-center animate-fade-up">
+        <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+                <div id="gateFansCount" class="font-display text-xl font-black text-amber-400">0</div>
+                <div class="text-[10px] text-slate-400 font-bold">مشجع مسجل</div>
+            </div>
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+                <div id="gateMatchesCount" class="font-display text-xl font-black text-emerald-400">0</div>
+                <div class="text-[10px] text-slate-400 font-bold">مباراة بالجدول</div>
+            </div>
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+                <div class="font-display text-xl font-black text-sky-400">100%</div>
+                <div class="text-[10px] text-slate-400 font-bold">مجاناً ومباشر</div>
+            </div>
+        </div>
+
+        <div class="glass-card-gold rounded-3xl p-5 sm:p-6">
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 mb-5">
+                <button type="button" id="authTabLogin" onclick="switchAuthMode('login')"
+                    class="py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-amber-500 text-slate-950 shadow">
+                    🔑 تسجيل الدخول
+                </button>
+                <button type="button" id="authTabRegister" onclick="switchAuthMode('register')"
+                    class="py-2.5 rounded-xl text-xs sm:text-sm font-black transition text-slate-300 hover:text-white">
+                    🎟️ حساب جديد
+                </button>
+            </div>
+
+            <!-- نموذج تسجيل الدخول (الاسم + رقم الموبايل + كلمة المرور) -->
+            <form id="loginForm" class="space-y-3.5">
+                <div class="text-center mb-2">
+                    <h2 class="text-lg font-black text-white">تسجيل دخول الجماهير ⚽</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">ادخل ببياناتك المسجلة (الاسم + رقم الموبايل + كلمة المرور) لفتح تذكرتك وتوقعاتك</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم بالكامل المسجل</label>
+                    <input type="text" id="loginName" required autocomplete="name" placeholder="اكتب اسمك كما سجلته"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">رقم الموبايل</label>
+                    <input type="tel" id="loginPhone" required inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white text-right outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••"
+                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                        <button type="button" onclick="togglePassVisibility('loginPassword', this)" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-400 text-xs font-bold">إظهار</button>
+                    </div>
+                </div>
+
+                <div id="loginErrorBox" class="hidden bg-red-950/75 border border-red-500/40 text-red-200 text-xs font-bold rounded-xl p-3 leading-relaxed"></div>
+
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-sm sm:text-base shadow-lg hover:brightness-110 active:scale-[0.99] transition">
+                    دخول إلى حسابي 🚀
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400 pt-1">
+                    أول مرة تدخل المنصة؟
+                    <button type="button" onclick="switchAuthMode('register')" class="text-amber-400 font-extrabold underline">أنشئ حسابك وتذكرتك الآن</button>
+                </p>
+            </form>
+
+            <!-- نموذج إنشاء حساب جديد لأول مرة -->
+            <form id="registerForm" class="hidden space-y-3">
+                <div class="text-center mb-1">
+                    <h2 class="text-lg font-black text-amber-400">إنشاء حساب رسمي (مرة واحدة) 🎟️</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">حساب واحد فقط لكل مشجع يستمر معك حتى النهائي — ممنوع تكرار الاسم أو الرقم</p>
+                </div>
+
+                <div id="deviceAlreadyRegisteredWarn" class="hidden bg-amber-950/75 border border-amber-500/50 text-amber-200 text-xs font-bold rounded-xl p-3 leading-relaxed">
+                    ⚠️ تم إنشاء حساب سابق بالفعل من هذا الجهاز! لضمان عدالة القرعة والتصويت يُسمح بحساب واحد لكل جهاز. افتح تبويب «تسجيل الدخول» للدخول لحسابك.
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم بالكامل (ثلاثي على الأقل) <span class="text-red-400">*</span></label>
+                    <input type="text" id="regName" required placeholder="مثال: أحمد محمود محمد"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-12 gap-2.5">
+                    <div class="col-span-8">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">رقم الموبايل (11 رقم) <span class="text-red-400">*</span></label>
+                        <input type="tel" id="regPhone" required inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"
+                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white text-right outline-none transition">
+                    </div>
+                    <div class="col-span-4">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">العمر <span class="text-red-400">*</span></label>
+                        <input type="number" id="regAge" min="6" max="95" required placeholder="22"
+                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2.5 text-sm text-white text-center outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الفريق الذي تشجعه في الدوري <span class="text-red-400">*</span></label>
+                    <input type="text" id="regTeam" required placeholder="اكتب اسم فريقك المفضل"
+                        class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور (4+ خانات) <span class="text-red-400">*</span></label>
+                        <input type="password" id="regPassword" required minlength="4" placeholder="اختر كلمة سر تحفظها"
+                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">تأكيد كلمة المرور <span class="text-red-400">*</span></label>
+                        <input type="password" id="regPasswordConfirm" required minlength="4" placeholder="أعد كتابتها"
+                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+                    <input type="checkbox" id="regAttendCheck" checked required class="w-4 h-4 mt-0.5 accent-amber-500 rounded shrink-0">
+                    <label for="regAttendCheck" class="text-[11px] text-slate-300 leading-snug">
+                        أؤكد صحة بياناتي وأوافق على شرط الحساب الواحد للمشاركة في قرعة الحضور وسباق التوقعات.
+                    </label>
+                </div>
+
+                <div id="regErrorBox" class="hidden bg-red-950/75 border border-red-500/40 text-red-200 text-xs font-bold rounded-xl p-3 leading-relaxed"></div>
+
+                <button type="submit" id="regSubmitBtn"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-slate-950 font-black text-sm sm:text-base shadow-lg hover:brightness-110 active:scale-[0.99] transition">
+                    إنشاء حسابي واستلام التذكرة 🎟️
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400 pt-1">
+                    سجلت قبل كده؟
+                    <button type="button" onclick="switchAuthMode('login')" class="text-amber-400 font-extrabold underline">اضغط هنا لتسجيل الدخول</button>
+                </p>
+            </form>
+        </div>
+
+        <!-- زر دخول الإدارة المباشر -->
+        <div class="mt-4 text-center">
+            <button type="button" onclick="openAdminDirect()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-amber-400 bg-slate-900/75 border border-slate-800 hover:border-amber-500/40 px-4 py-2 rounded-full transition">
+                <span>⚙️</span>
+                <span>دخول مدير البطولة (د. حسام عبدالرحمن)</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- جسم المنصة الرئيسي (يظهر بعد تسجيل الدخول) -->
+    <!-- ===================================================================== -->
+    <div id="mainAppShell" class="hidden flex-1 flex flex-col">
+
+        <!-- شريط ملف المشجع -->
+        <div id="userProfileBar" class="w-full max-w-5xl mx-auto px-4 mb-3">
+            <div class="glass-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border border-slate-800/90">
+                <div class="flex items-center gap-2.5">
+                    <div id="profileAvatar" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center text-sm shadow">
+                        👤
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="barUserName" class="text-xs sm:text-sm font-black text-white">---</span>
+                            <span id="barUserTicket" class="text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-md">#000</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400">
+                            النقاط: <strong id="barUserPoints" class="text-emerald-400">0</strong>
+                            <span class="mx-1 text-slate-600">•</span>
+                            الترتيب: <strong id="barUserRank" class="text-amber-300">#-</strong>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="barLogoutBtn" onclick="logoutCurrentUser()"
+                    class="text-[11px] font-bold bg-slate-800/90 hover:bg-red-950 hover:text-red-300 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-xl transition">
+                    تسجيل خروج 🚪
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التنقل -->
+        <nav class="w-full max-w-5xl mx-auto px-4 mb-5 sticky top-2 z-30">
+            <div class="grid grid-cols-4 gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 shadow-2xl backdrop-blur-xl">
+                <button type="button" onclick="switchTab('ticket')" id="tab-ticket" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-[11px] sm:text-sm transition bg-amber-500 text-slate-950 shadow">
+                    🎟️ تذكرتي
+                </button>
+                <button type="button" onclick="switchTab('matches')" id="tab-matches" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-[11px] sm:text-sm transition text-slate-300 hover:bg-slate-800/80">
+                    ⚽ التوقعات
+                </button>
+                <button type="button" onclick="switchTab('leaderboard')" id="tab-leaderboard" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-[11px] sm:text-sm transition text-slate-300 hover:bg-slate-800/80">
+                    🏆 الترتيب
+                </button>
+                <button type="button" onclick="switchTab('admin')" id="tab-admin" class="tab-btn py-2.5 px-2 rounded-xl font-extrabold text-[11px] sm:text-sm transition text-slate-300 hover:bg-slate-800/80">
+                    ⚙️ الإدارة
+                </button>
+            </div>
+        </nav>
+
+        <!-- المحتوى الرئيسي للأقسام -->
+        <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-12">
+
+            <!-- القسم 1: التذكرة الإلكترونية والعد التنازلي -->
+            <section id="view-ticket" class="tab-view space-y-5 animate-fade-up">
+                <div id="winnerBanner" class="hidden glass-card-gold animate-gold-glow rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
+                    <span class="inline-block bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-xs font-black px-4 py-1 rounded-full shadow">
+                        🎉 الفائز بقرعة الجائزة المالية 🎉
+                    </span>
+                    <h2 id="winnerNameDisplay" class="font-display text-2xl sm:text-4xl font-black gold-text mt-3">---</h2>
+                    <p id="winnerDetailsDisplay" class="text-xs sm:text-sm text-amber-200/90 mt-1 font-semibold">---</p>
+                </div>
+
+                <!-- العد التنازلي -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 text-center border border-slate-800/90">
+                    <p class="text-xs font-bold text-slate-400 mb-2">⏳ العد التنازلي لـ <span id="countdownTitle" class="text-amber-400">مباراة السوبر والافتتاح</span></p>
+                    <div class="grid grid-cols-4 gap-2 max-w-md mx-auto" dir="ltr">
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-2.5">
+                            <div id="cdDays" class="font-display text-2xl sm:text-3xl font-black text-amber-400">00</div>
+                            <div class="text-[10px] text-slate-400 font-bold">يوم</div>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-2.5">
+                            <div id="cdHours" class="font-display text-2xl sm:text-3xl font-black text-white">00</div>
+                            <div class="text-[10px] text-slate-400 font-bold">ساعة</div>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-2.5">
+                            <div id="cdMins" class="font-display text-2xl sm:text-3xl font-black text-white">00</div>
+                            <div class="text-[10px] text-slate-400 font-bold">دقيقة</div>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-2.5">
+                            <div id="cdSecs" class="font-display text-2xl sm:text-3xl font-black text-emerald-400">00</div>
+                            <div class="text-[10px] text-slate-400 font-bold">ثانية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- التذكرة الرقمية VIP -->
+                    <div class="lg:col-span-7">
+                        <div id="vipTicketWrapper" class="ticket-shell rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden">
+                            <div class="ticket-notch-l"></div>
+                            <div class="ticket-notch-r"></div>
+
+                            <div class="flex items-start justify-between gap-3 pb-4 border-b border-dashed border-amber-400/35">
+                                <div>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-black tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">
+                                        ★ VIP FAN PASS • تذكرة رسمية
+                                    </span>
+                                    <h3 id="ticketFanName" class="font-display text-xl sm:text-2xl font-black text-white mt-2">---</h3>
+                                    <p id="ticketEventTitle" class="text-xs text-amber-300/90 font-bold mt-0.5">دوري مركز شباب سعود</p>
+                                </div>
+                                <div class="text-center bg-gradient-to-b from-amber-400 to-amber-600 text-slate-950 rounded-2xl px-3.5 py-2 shadow-lg shrink-0">
+                                    <span class="block text-[9px] font-black uppercase">رقم القرعة</span>
+                                    <span id="ticketSerial" class="font-display text-xl sm:text-2xl font-black leading-none">#001</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 text-xs">
+                                <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-400 block">الفريق المفضل</span>
+                                    <span id="ticketFanTeam" class="font-extrabold text-emerald-400 truncate block">---</span>
+                                </div>
+                                <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-400 block">نقاطك الحالية</span>
+                                    <span id="ticketFanPoints" class="font-black text-amber-300">0 نقطة</span>
+                                </div>
+                                <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-400 block">تاريخ الحضور</span>
+                                    <span id="ticketEventDate" class="font-bold text-white">الجمعة 18/12</span>
+                                </div>
+                                <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-400 block">رقم الحساب</span>
+                                    <span id="ticketFanPhone" class="font-bold text-slate-200" dir="ltr">010••••••</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-dashed border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <div id="ticketBarcodeSvg" class="bg-white/95 rounded-xl px-3 py-2 flex items-center justify-center shadow-inner"></div>
+                                <div class="text-center sm:text-right">
+                                    <p class="text-[11px] font-bold text-emerald-400">✅ حساب موثق ومسجل في سحب القرعة</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">📸 خذ سكرين شوت للاحتفاظ بتذكرتك عند الحضور في الملعب</p>
+                                    <button type="button" onclick="switchTab('matches')" class="mt-2 inline-flex items-center gap-1 text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-1.5 rounded-xl transition">
+                                        <span>ابدأ توقع المباريات الآن</span>
+                                        <span>⚽</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="adminNoTicketNotice" class="hidden glass-card rounded-3xl p-6 text-center space-y-3">
+                            <div class="text-3xl">🛡️</div>
+                            <h3 class="text-base font-extrabold text-amber-400">أنت تتصفح الآن بصفتك مدير البطولة</h3>
+                            <p class="text-xs text-slate-400">يمكنك إدارة المباريات والقرعة والجماهير من تبويب «⚙️ الإدارة».</p>
+                            <button type="button" onclick="switchTab('admin')" class="bg-amber-500 text-slate-950 font-black px-5 py-2 rounded-xl text-xs">الانتقال للوحة الإدارة</button>
+                        </div>
+                    </div>
+
+                    <!-- الإحصائيات وأحدث المنضمين -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="glass-card rounded-3xl p-4 text-center">
+                                <span class="text-[11px] font-bold text-slate-400">جماهير القرعة</span>
+                                <div id="totalFansCount" class="font-display text-3xl font-black text-amber-400 mt-1">0</div>
+                                <span class="text-[10px] text-emerald-400 font-bold">حساب موثق</span>
+                            </div>
+                            <div class="glass-card rounded-3xl p-4 text-center">
+                                <span class="text-[11px] font-bold text-slate-400">إجمالي التوقعات</span>
+                                <div id="totalPredsCount" class="font-display text-3xl font-black text-sky-400 mt-1">0</div>
+                                <span class="text-[10px] text-slate-400 font-bold">توقع مسجل</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-extrabold text-white">أحدث المنضمين للمدرجات</h3>
+                                <span class="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-bold">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    مباشر
+                                </span>
+                            </div>
+                            <div id="recentFansList" class="space-y-2 max-h-60 overflow-y-auto pl-1 text-xs">
+                                <p class="text-slate-500 text-center py-6">جاري تحميل قائمة الجماهير...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 2: المباريات والتوقعات -->
+            <section id="view-matches" class="tab-view hidden space-y-5 animate-fade-up">
+                <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black gold-text">مركز توقعات المباريات ⚽</h2>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] sm:text-xs">
+                            <span class="bg-amber-500/15 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-lg font-bold">🎯 النتيجة الدقيقة: +5 نقاط</span>
+                            <span class="bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-lg font-bold">✅ الفائز أو التعادل: +3 نقاط</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800 self-start md:self-center">
+                        <button type="button" onclick="setMatchFilter('all')" id="filter-all" class="match-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950">الكل</button>
+                        <button type="button" onclick="setMatchFilter('open')" id="filter-open" class="match-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-white">مفتوحة</button>
+                        <button type="button" onclick="setMatchFilter('finished')" id="filter-finished" class="match-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-white">منتهية</button>
+                    </div>
+                </div>
+
+                <div id="matchesList" class="space-y-4">
+                    <div class="glass-card rounded-3xl p-10 text-center text-slate-400 text-sm">
+                        جاري تحميل جدول المباريات...
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 3: جدول الترتيب ومنصة التتويج -->
+            <section id="view-leaderboard" class="tab-view hidden space-y-5 animate-fade-up">
+                <div class="glass-card-gold rounded-3xl p-5 sm:p-6">
+                    <div class="text-center mb-5">
+                        <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-widest">🏆 سباق الجائزة الكبرى</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-black text-white mt-0.5">متصدرو ترتيب الجماهير</h2>
+                    </div>
+                    <div id="podiumGrid" class="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-2xl mx-auto pt-2"></div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white">الترتيب العام لجميع المتسابقين</h3>
+                            <p class="text-[11px] text-slate-400">يتم الاحتساب والترتيب تلقائياً فور اعتماد نتيجة كل مباراة</p>
+                        </div>
+                        <input type="search" id="leaderboardSearch" oninput="renderLeaderboard()" placeholder="🔍 ابحث عن اسمك..."
+                            class="bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none w-full sm:w-56">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-[11px] text-slate-400">
+                                    <th class="py-3 px-2">المركز</th>
+                                    <th class="py-3 px-2">المشجع</th>
+                                    <th class="py-3 px-2 hidden sm:table-cell">الفريق</th>
+                                    <th class="py-3 px-2 text-center">توقع دقيق</th>
+                                    <th class="py-3 px-2 text-center">النقاط</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody" class="divide-y divide-slate-800/60 text-xs sm:text-sm">
+                                <tr><td colspan="5" class="py-8 text-center text-slate-500">لا توجد بيانات ترتيب بعد</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 4: لوحة تحكم مدير البطولة -->
+            <section id="view-admin" class="tab-view hidden space-y-6 animate-fade-up">
+                <div id="adminLockBox" class="glass-card-gold rounded-3xl p-6 max-w-md mx-auto text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center mx-auto text-3xl shadow-lg">
+                        🔐
+                    </div>
+                    <div>
+                        <h2 id="adminLockTitle" class="text-lg font-black text-white">لوحة تحكم مدير البطولة</h2>
+                        <p id="adminLockDesc" class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            أدخل الرمز السري الخاص بـ د. حسام عبدالرحمن للتحكم الكامل في البطولة.
+                        </p>
+                    </div>
+                    <form id="adminUnlockForm" class="space-y-3">
+                        <input type="password" id="adminPinInput" required placeholder="أدخل الرمز السري"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-center text-white outline-none focus:border-amber-400 tracking-widest">
+                        <button type="submit" id="unlockAdminBtn"
+                            class="w-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-110 text-slate-950 font-black py-3 rounded-xl text-sm transition shadow-lg">
+                            دخول للوحة الإدارة
+                        </button>
+                    </form>
+                </div>
+
+                <div id="adminPanelContent" class="hidden space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="glass-card rounded-2xl p-4 text-center border border-amber-500/20">
+                            <div id="admStatFans" class="font-display text-2xl font-black text-amber-400">0</div>
+                            <div class="text-[11px] text-slate-400 font-bold">إجمالي المشجعين</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center border border-emerald-500/20">
+                            <div id="admStatMatches" class="font-display text-2xl font-black text-emerald-400">0</div>
+                            <div class="text-[11px] text-slate-400 font-bold">إجمالي المباريات</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center border border-sky-500/20">
+                            <div id="admStatPreds" class="font-display text-2xl font-black text-sky-400">0</div>
+                            <div class="text-[11px] text-slate-400 font-bold">إجمالي التوقعات</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center border border-purple-500/20">
+                            <div id="admStatFinished" class="font-display text-2xl font-black text-purple-400">0</div>
+                            <div class="text-[11px] text-slate-400 font-bold">مباريات معتمدة</div>
+                        </div>
+                    </div>
+
+                    <!-- إعدادات الموعد والتذكرة -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-black text-amber-400 mb-1">🎟️ تحديد موعد المباراة الرئيسية وتذكرة الحضور</h3>
+                        <p class="text-xs text-slate-400 mb-4">أي تعديل هنا يتحدث فوراً في الهيدر، والعد التنازلي، وتذاكر جميع الجماهير.</p>
+                        <form id="eventSettingsForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 mb-1">اسم الحدث / المباراة الرئيسية</label>
+                                <input type="text" id="setEventTitle" required placeholder="مثال: مباراة السوبر والافتتاح"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 mb-1">تاريخ المباراة (من التقويم)</label>
+                                <input type="date" id="setEventDateIso" required
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 mb-1">التوقيت</label>
+                                <input type="text" id="setEventTime" required placeholder="مثال: الساعة 3 عصرًا"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 mb-1">اسم الملعب / المكان</label>
+                                <input type="text" id="setEventVenue" required placeholder="مثال: ملعب مركز شباب سعود"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <button type="submit" class="sm:col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-xl text-sm transition">
+                                حفظ وتحديث الموعد والتذكرة عند الجميع ✅
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- سحب القرعة -->
+                    <div class="glass-card border border-amber-500/35 rounded-3xl p-5 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-black text-amber-400 mb-1">🎰 سحب قرعة الجائزة المالية (مباشر)</h3>
+                        <p class="text-xs text-slate-300 mb-4">يسحب اسماً عشوائياً من المسجلين بتأثير تشويقي ويعلن الفائز للجميع فوراً (ويظهر لك رقم موبايله هنا وحدك).</p>
+
+                        <div id="raffleDrumBox" class="hidden bg-slate-950 border-2 border-amber-400 rounded-2xl p-4 text-center mb-4">
+                            <span class="text-[11px] text-amber-300 font-bold">🎲 جاري السحب العشوائي...</span>
+                            <div id="raffleDrumName" class="font-display text-2xl font-black text-white mt-1">---</div>
+                        </div>
+
+                        <div id="adminWinnerPrivateBox" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4 mb-4 text-xs space-y-1">
+                            <div class="font-black text-emerald-300">🏆 بيانات الفائز الحالية (تظهر للمدير فقط):</div>
+                            <div id="adminWinnerPrivateText" class="text-white font-bold"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="drawRaffleBtn"
+                                class="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:brightness-110 text-white font-black px-6 py-3 rounded-xl shadow-lg text-sm transition">
+                                🎲 ابدأ السحب العشوائي الآن
+                            </button>
+                            <button type="button" id="clearWinnerBtn"
+                                class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-4 py-3 rounded-xl text-xs transition">
+                                إخفاء إعلان الفائز
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- نشر مباراة -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-black text-white mb-4">➕ نشر مباراة جديدة للتوقعات</h3>
+                        <form id="addMatchForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="teamAInput" required placeholder="الفريق الأول (مثال: شباب سعود أ)"
+                                class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            <input type="text" id="teamBInput" required placeholder="الفريق الثاني (مثال: النجوم)"
+                                class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            <input type="text" id="matchRoundInput" required placeholder="الدور والموعد (مثال: ماتش السوبر - الجمعة 3م)"
+                                class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            <button type="submit" class="sm:col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-xl text-sm transition">
+                                نشر المباراة للجميع الآن ⚽
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- اعتماد النتائج -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-black text-white mb-1">📋 إدارة المباريات واعتماد النتائج</h3>
+                        <p class="text-xs text-slate-400 mb-4">يمكنك «قفل التوقعات» عند بداية الماتش، ثم إدخال الأهداف و«اعتماد النتيجة» ليحسب النقط والترتيب أوتوماتيك.</p>
+                        <div id="adminMatchesList" class="space-y-3 text-sm">
+                            <p class="text-slate-500 text-xs">لا توجد مباريات مضافة حالياً.</p>
+                        </div>
+                    </div>
+
+                    <!-- إدارة حسابات الجماهير -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-white">👥 إدارة حسابات الجماهير المسجلين</h3>
+                                <p class="text-xs text-slate-400">احذف أي حساب تجريبي أو مكرر أو ساعد مشجعاً نسي كلمة مروره بضغطة زر.</p>
+                            </div>
+                            <button type="button" onclick="exportFansCSV()" class="bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 font-bold px-3.5 py-2 rounded-xl text-xs transition self-start sm:self-center">
+                                📥 تصدير كشف Excel
+                            </button>
+                        </div>
+
+                        <input type="search" id="adminFansSearch" oninput="renderAdminFans()" placeholder="🔍 ابحث بالاسم أو رقم الموبايل أو رقم التذكرة..."
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white outline-none mb-4">
+
+                        <div id="adminFansList" class="space-y-2 max-h-96 overflow-y-auto pl-1">
+                            <p class="text-slate-500 text-xs text-center py-4">لا يوجد مشجعون مسجلون بعد.</p>
+                        </div>
+                    </div>
+
+                    <!-- الأمان -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+                        <h3 class="text-base font-extrabold text-slate-200">🔑 تغيير الرمز السري للوحة الإدارة</h3>
+                        <div class="flex flex-col sm:flex-row gap-2 max-w-md">
+                            <input type="password" id="newAdminPinInput" placeholder="اكتب الرمز السري الجديد (4+ خانات)"
+                                class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            <button type="button" id="changePinBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold px-5 py-2.5 rounded-xl text-xs transition">
+                                حفظ الرمز الجديد
+                            </button>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800">
+                            <button type="button" onclick="lockAdminPanel()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs">
+                                🔒 قفل لوحة الإدارة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="w-full border-t border-slate-900/90 py-5 px-4 text-center text-xs text-slate-500 mt-auto">
+        <p class="font-extrabold text-slate-300">دوري مركز شباب سعود — على روح الشهيد محمد عماد جبر</p>
+        <p class="mt-1 text-amber-400 font-bold">🎙️ إشراف وتنفيذ المركز الإعلامي: د. حسام عبدالرحمن</p>
+        <p class="mt-1 text-[11px] text-slate-500">جميع الحقوق محفوظة © 2026 • منصة جماهيرية مباشرة</p>
+    </footer>
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-amber-400/80 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 text-center max-w-[92vw] sm:max-w-md backdrop-blur-md"></div>
+
+    <!-- نافذة ترقية الحسابات القديمة -->
+    <div id="legacyUpgradeModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-card-gold rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
+            <div class="text-3xl">🔐</div>
+            <h3 class="text-lg font-black text-amber-400">تأمين حسابك السابق</h3>
+            <p id="legacyUpgradeDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+            <input type="password" id="legacyNewPass" minlength="4" placeholder="اكتب كلمة مرور جديدة لحسابك (4+ خانات)"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white text-center outline-none focus:border-amber-400">
+            <div class="flex gap-2">
+                <button type="button" onclick="confirmLegacyUpgrade()" class="flex-1 bg-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-xs">تأكيد ودخول ✅</button>
+                <button type="button" onclick="closeLegacyModal()" class="px-4 bg-slate-800 text-slate-300 font-bold py-2.5 rounded-xl text-xs">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. تشفير SHA-256 قياسي (FIPS 180-4) متطابق 100% مع Web Crypto
+           ===================================================================== */
+        function sha256(str) {
+            const utf8 = unescape(encodeURIComponent(String(str)));
+            const bytes = [];
+            for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+
+            const H = [
+                0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+                0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+            ];
+            const K = [
+                0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+            ];
+            function rrot(v, n) { return (v >>> n) | (v << (32 - n)); }
+
+            const bitLen = bytes.length * 8;
+            bytes.push(0x80);
+            while ((bytes.length % 64) !== 56) bytes.push(0);
+            const highBits = Math.floor(bitLen / 0x100000000);
+            const lowBits = bitLen >>> 0;
+            bytes.push((highBits >>> 24) & 0xff, (highBits >>> 16) & 0xff, (highBits >>> 8) & 0xff, highBits & 0xff);
+            bytes.push((lowBits >>> 24) & 0xff, (lowBits >>> 16) & 0xff, (lowBits >>> 8) & 0xff, lowBits & 0xff);
+
+            const w = new Array(64);
+            for (let offset = 0; offset < bytes.length; offset += 64) {
+                for (let i = 0; i < 16; i++) {
+                    const j = offset + i * 4;
+                    w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+                }
+                for (let i = 16; i < 64; i++) {
+                    const s0 = (rrot(w[i - 15], 7) ^ rrot(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+                    const s1 = (rrot(w[i - 2], 17) ^ rrot(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+                    w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+                }
+                let [a, b, c, d, e, f, g, h] = H;
+                for (let i = 0; i < 64; i++) {
+                    const S1 = (rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25)) >>> 0;
+                    const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+                    const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+                    const S0 = (rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22)) >>> 0;
+                    const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+                    const temp2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e;
+                    e = (d + temp1) >>> 0;
+                    d = c; c = b; b = a;
+                    a = (temp1 + temp2) >>> 0;
+                }
+                H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+                H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+                H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+                H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+            }
+            return H.map(x => ('00000000' + x.toString(16)).slice(-8)).join('');
+        }
+
+        function toEnglishDigits(str) {
+            return String(str || '')
+                .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+                .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+        }
+
+        function normalizePhone(raw) {
+            let digits = toEnglishDigits(raw).replace(/\D/g, '');
+            if (digits.startsWith('20') && digits.length === 12) digits = '0' + digits.slice(2);
+            if (digits.startsWith('0020') && digits.length === 14) digits = '0' + digits.slice(4);
+            return digits;
+        }
+
+        function isValidEgyptianPhone(phone) {
+            return /^01[0125]\d{8}$/.test(phone);
+        }
+
+        function normalizeArabicName(name) {
+            return String(name || '')
+                .trim()
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[أإآٱ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/\s+/g, ' ')
+                .toLowerCase();
+        }
+
+        function escapeHTML(str) {
+            if (str === undefined || str === null) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function maskPhone(phone) {
+            const p = normalizePhone(phone);
+            if (p.length < 7) return '••••••';
+            return p.slice(0, 4) + '••••' + p.slice(-3);
+        }
+
+        function formatIsoDateToArabic(isoStr) {
+            if (!isoStr) return 'الجمعة 18/12/2026';
+            try {
+                const parts = isoStr.split('-');
+                if (parts.length !== 3) return isoStr;
+                const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                return `${days[d.getDay()]} ${parts[2]}/${parts[1]}/${parts[0]}`;
+            } catch (e) { return isoStr; }
+        }
+
+        function generateBarcodeSVG(seedText) {
+            const seed = String(seedText || 'SAUD2026');
+            let bars = '';
+            let x = 4;
+            for (let i = 0; i < 34; i++) {
+                const code = seed.charCodeAt(i % seed.length) + i * 7;
+                const w = (code % 3 === 0) ? 3 : (code % 2 === 0 ? 2 : 1.2);
+                const gap = (code % 2 === 0) ? 2 : 1.5;
+                bars += `<rect x="${x}" y="2" width="${w}" height="32" fill="#0f172a"/>`;
+                x += w + gap;
+            }
+            return `<svg width="${Math.ceil(x + 4)}" height="36" viewBox="0 0 ${Math.ceil(x + 4)} 36" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 3800);
+        }
+
+        function togglePassVisibility(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'إخفاء'; }
+            else { inp.type = 'password'; btn.textContent = 'إظهار'; }
+        }
+
+        /* =====================================================================
+           2. حالة المنصة والاتصال المباشر بـ Firebase
+           ===================================================================== */
+        const LS_KEYS = {
+            SESSION_UID: 'saud_active_uid_v3',
+            DEVICE_REGISTERED_PHONE: 'saud_device_reg_phone_v3',
+            LOCAL_FALLBACK: 'saud_local_fallback_v3'
+        };
+
+        const DEFAULT_EVENT_SETTINGS = {
+            title: 'مباراة السوبر والافتتاح',
+            dateIso: '2026-12-25',
+            timeText: 'الساعة 3 عصرًا',
+            venue: 'ملعب مركز شباب سعود'
+        };
+
+        let db = null;
+        let isCloudMode = false;
+        let isInitialDataLoaded = false;
+        let currentMatchFilter = 'all';
+        let isAdminUnlocked = false;
+        let isAdminDirectMode = false;
+        let pendingLegacyFan = null;
+
+        let state = {
+            fans: {},
+            matches: {},
+            predictions: {},
+            winner: null,
+            adminPinHash: null,
+            eventSettings: { ...DEFAULT_EVENT_SETTINGS }
+        };
+
+        function getSavedSessionUid() {
+            let uid = localStorage.getItem(LS_KEYS.SESSION_UID);
+            if (!uid) {
+                const m = document.cookie.match(/(?:^|;\s*)saud_uid=([^;]+)/);
+                if (m) {
+                    uid = decodeURIComponent(m[1]);
+                    localStorage.setItem(LS_KEYS.SESSION_UID, uid);
+                }
+            }
+            return uid || null;
+        }
+
+        function setSavedSessionUid(uid) {
+            if (uid) {
+                localStorage.setItem(LS_KEYS.SESSION_UID, uid);
+                document.cookie = `saud_uid=${encodeURIComponent(uid)}; max-age=31536000; path=/; SameSite=Lax`;
+            } else {
+                localStorage.removeItem(LS_KEYS.SESSION_UID);
+                document.cookie = 'saud_uid=; max-age=0; path=/';
+            }
+        }
+
+        let currentUserUid = getSavedSessionUid();
+
+        function getFansArray() {
+            return Object.entries(state.fans || {}).map(([key, val]) => ({
+                ...val,
+                uid: (val && val.uid) ? val.uid : key,
+                _key: key
+            })).filter(f => f && f.name);
+        }
+
+        function getMatchesArray() {
+            return Object.entries(state.matches || {}).map(([key, val]) => ({
+                ...val,
+                id: (val && val.id) ? val.id : key
+            })).filter(m => m && m.teamA && m.teamB)
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        function getPredictionsArray() {
+            return Object.values(state.predictions || {}).filter(p => p && p.matchId && p.uid);
+        }
+
+        function getCurrentFan() {
+            if (!currentUserUid) return null;
+            if (state.fans && state.fans[currentUserUid]) {
+                return { ...state.fans[currentUserUid], uid: state.fans[currentUserUid].uid || currentUserUid, _key: currentUserUid };
+            }
+            return getFansArray().find(f => f.uid === currentUserUid || f._key === currentUserUid) || null;
+        }
+
+        function setSyncBadge(mode, text) {
+            const badge = document.getElementById('syncStatusBadge');
+            const dot = document.getElementById('syncStatusDot');
+            const txt = document.getElementById('syncStatusText');
+            if (!badge || !dot || !txt) return;
+            txt.textContent = text;
+            badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all ';
+            dot.className = 'w-2 h-2 rounded-full ';
+            if (mode === 'live') {
+                badge.className += 'bg-emerald-950/80 border border-emerald-500/45 text-emerald-300';
+                dot.className += 'bg-emerald-400 animate-pulse';
+            } else if (mode === 'error') {
+                badge.className += 'bg-red-950/80 border border-red-500/50 text-red-300';
+                dot.className += 'bg-red-400';
+            } else {
+                badge.className += 'bg-amber-950/80 border border-amber-500/45 text-amber-300';
+                dot.className += 'bg-amber-400 animate-pulse';
+            }
+        }
+
+        function initDatabase() {
+            const cleanUrl = (window.FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+            const looksValid = cleanUrl && (cleanUrl.includes('firebaseio.com') || cleanUrl.includes('firebasedatabase.app'));
+
+            if (looksValid && typeof firebase !== 'undefined') {
+                try {
+                    const finalUrl = cleanUrl.startsWith('http') ? cleanUrl : 'https://' + cleanUrl;
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp({ databaseURL: finalUrl });
+                    }
+                    db = firebase.database();
+                    isCloudMode = true;
+
+                    db.ref('.info/connected').on('value', snap => {
+                        if (snap.val() === true) setSyncBadge('live', 'مباشر • تحديث فوري للجميع');
+                        else setSyncBadge('demo', 'جاري إعادة الاتصال...');
+                    });
+
+                    const onPermError = err => {
+                        console.error(err);
+                        if (err && String(err.code || err.message).toLowerCase().includes('permission')) {
+                            setSyncBadge('error', 'قواعد Firebase مغلقة (يرجى التفعيل)');
+                        }
+                    };
+
+                    db.ref('fans').on('value', snap => {
+                        state.fans = snap.val() || {};
+                        isInitialDataLoaded = true;
+                        refreshAllViews();
+                    }, onPermError);
+
+                    db.ref('matches').on('value', snap => {
+                        state.matches = snap.val() || {};
+                        refreshAllViews();
+                    }, onPermError);
+
+                    db.ref('predictions').on('value', snap => {
+                        state.predictions = snap.val() || {};
+                        refreshAllViews();
+                    }, onPermError);
+
+                    db.ref('meta/winner').on('value', snap => {
+                        state.winner = snap.val() || null;
+                        renderWinnerBanner();
+                        renderAdminWinnerPrivate();
+                    }, onPermError);
+
+                    db.ref('meta/adminPinHash').on('value', snap => {
+                        state.adminPinHash = snap.val() || null;
+                        updateAdminLockUI();
+                    }, onPermError);
+
+                    db.ref('meta/eventSettings').on('value', snap => {
+                        state.eventSettings = snap.val() ? { ...DEFAULT_EVENT_SETTINGS, ...snap.val() } : { ...DEFAULT_EVENT_SETTINGS };
+                        renderEventSettingsUI(false);
+                    }, onPermError);
+
+                    return;
+                } catch (err) {
+                    console.error(err);
+                    setSyncBadge('error', 'خطأ في الاتصال بقاعدة البيانات');
+                }
+            }
+
+            isCloudMode = false;
+            isInitialDataLoaded = true;
+            setSyncBadge('demo', 'وضع محلي مؤقت');
+            try {
+                const cached = localStorage.getItem(LS_KEYS.LOCAL_FALLBACK);
+                if (cached) state = { ...state, ...JSON.parse(cached) };
+            } catch (e) {}
+            refreshAllViews();
+        }
+
+        function saveLocalFallback() {
+            if (!isCloudMode) {
+                localStorage.setItem(LS_KEYS.LOCAL_FALLBACK, JSON.stringify(state));
+                refreshAllViews();
+            }
+        }
+
+        /* =====================================================================
+           3. بوابة الدخول والتسجيل (منع تعدد الحسابات بالاسم والرقم والجهاز)
+           ===================================================================== */
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const tabL = document.getElementById('authTabLogin');
+            const tabR = document.getElementById('authTabRegister');
+            document.getElementById('loginErrorBox').classList.add('hidden');
+            document.getElementById('regErrorBox').classList.add('hidden');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabL.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-amber-500 text-slate-950 shadow';
+                tabR.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black transition text-slate-300 hover:text-white';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabR.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black transition bg-emerald-500 text-slate-950 shadow';
+                tabL.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black transition text-slate-300 hover:text-white';
+                checkDeviceRegistrationLockUI();
+            }
+        }
+
+        function checkDeviceRegistrationLockUI() {
+            const savedDevicePhone = localStorage.getItem(LS_KEYS.DEVICE_REGISTERED_PHONE);
+            const warn = document.getElementById('deviceAlreadyRegisteredWarn');
+            const btn = document.getElementById('regSubmitBtn');
+            if (savedDevicePhone && isInitialDataLoaded) {
+                const stillExists = getFansArray().some(f => normalizePhone(f.phone) === savedDevicePhone);
+                if (stillExists) {
+                    warn.classList.remove('hidden');
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    return true;
+                } else {
+                    localStorage.removeItem(LS_KEYS.DEVICE_REGISTERED_PHONE);
+                }
+            }
+            warn.classList.add('hidden');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            return false;
+        }
+
+        function showAuthError(boxId, msg) {
+            const el = document.getElementById(boxId);
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        async function fetchFreshFansMap() {
+            if (isCloudMode && db) {
+                const snap = await db.ref('fans').once('value');
+                state.fans = snap.val() || {};
+                isInitialDataLoaded = true;
+            }
+            return getFansArray();
+        }
+
+        // إنشاء حساب جديد
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('regErrorBox').classList.add('hidden');
+
+            const btn = document.getElementById('regSubmitBtn');
+            const rawName = document.getElementById('regName').value.trim().replace(/\s+/g, ' ');
+            const cleanPhone = normalizePhone(document.getElementById('regPhone').value);
+            const age = parseInt(toEnglishDigits(document.getElementById('regAge').value), 10);
+            const team = document.getElementById('regTeam').value.trim();
+            const pass = document.getElementById('regPassword').value.trim();
+            const pass2 = document.getElementById('regPasswordConfirm').value.trim();
+
+            if (rawName.split(' ').length < 2 || rawName.length < 5) {
+                showAuthError('regErrorBox', '⚠️ يرجى كتابة اسمك الكامل بشكل واضح (اسمين أو ثلاثة على الأقل).');
+                return;
+            }
+            if (!isValidEgyptianPhone(cleanPhone)) {
+                showAuthError('regErrorBox', '⚠️ يرجى إدخال رقم موبايل مصري صحيح مكون من 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.');
+                return;
+            }
+            if (Number.isNaN(age) || age < 6 || age > 95) {
+                showAuthError('regErrorBox', '⚠️ يرجى إدخال عمر صحيح.');
+                return;
+            }
+            if (!team || team.length < 2) {
+                showAuthError('regErrorBox', '⚠️ يرجى كتابة اسم الفريق الذي تشجعه.');
+                return;
+            }
+            if (pass.length < 4) {
+                showAuthError('regErrorBox', '⚠️ كلمة المرور يجب أن تكون 4 خانات على الأقل.');
+                return;
+            }
+            if (pass !== pass2) {
+                showAuthError('regErrorBox', '⚠️ كلمتا المرور غير متطابقتين.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'جاري التحقق وإنشاء الحساب...';
+
+            try {
+                const fansList = await fetchFreshFansMap();
+
+                // 1. منع التسجيل بحسابين من نفس الجهاز
+                const devicePhone = localStorage.getItem(LS_KEYS.DEVICE_REGISTERED_PHONE);
+                if (devicePhone && fansList.some(f => normalizePhone(f.phone) === devicePhone)) {
+                    showAuthError('regErrorBox', '🚫 تم تسجيل حساب سابق بالفعل من هذا الجهاز! لا يمكن إنشاء أكثر من حساب. ادخل من تبويب «تسجيل الدخول».');
+                    checkDeviceRegistrationLockUI();
+                    return;
+                }
+
+                // 2. منع تكرار رقم الموبايل
+                if (fansList.some(f => normalizePhone(f.phone) === cleanPhone)) {
+                    showAuthError('regErrorBox', '🚫 رقم الموبايل هذا مسجل بالفعل! لا يمكن عمل حسابين بنفس الرقم. استخدم «تسجيل الدخول» لفتح حسابك.');
+                    return;
+                }
+
+                // 3. منع تكرار الاسم
+                const normNewName = normalizeArabicName(rawName);
+                if (fansList.some(f => normalizeArabicName(f.name) === normNewName)) {
+                    showAuthError('regErrorBox', '🚫 هذا الاسم مسجل بالفعل في المنصة! ممنوع تسجيل حسابين بنفس الاسم.');
+                    return;
+                }
+
+                const maxTicket = fansList.reduce((max, f) => Math.max(max, Number(f.ticketNumber) || 0), 0);
+                const ticketNumber = maxTicket + 1;
+                const uid = 'fan_' + cleanPhone;
+                const passwordHash = sha256(pass);
+
+                const fanObj = {
+                    uid,
+                    name: rawName,
+                    normalizedName: normNewName,
+                    phone: cleanPhone,
+                    age,
+                    team,
+                    passwordHash,
+                    ticketNumber,
+                    createdAt: Date.now()
+                };
+
+                if (isCloudMode && db) {
+                    await db.ref('fans/' + uid).set(fanObj);
+                } else {
+                    state.fans[uid] = fanObj;
+                    saveLocalFallback();
+                }
+
+                currentUserUid = uid;
+                isAdminDirectMode = false;
+                setSavedSessionUid(uid);
+                localStorage.setItem(LS_KEYS.DEVICE_REGISTERED_PHONE, cleanPhone);
+
+                document.getElementById('registerForm').reset();
+                updateAppVisibility();
+                switchTab('ticket');
+                showToast(`🎉 مبروك يا ${rawName}! تم إنشاء حسابك وتذكرتك رقم #${String(ticketNumber).padStart(3, '0')}`);
+            } catch (err) {
+                console.error(err);
+                showAuthError('regErrorBox', 'تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول مرة أخرى.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'إنشاء حسابي واستلام التذكرة 🎟️';
+            }
+        });
+
+        // تسجيل الدخول (بالاسم + الرقم + كلمة المرور)
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('loginErrorBox').classList.add('hidden');
+
+            const btn = document.getElementById('loginSubmitBtn');
+            const rawName = document.getElementById('loginName').value.trim();
+            const cleanPhone = normalizePhone(document.getElementById('loginPhone').value);
+            const pass = document.getElementById('loginPassword').value.trim();
+
+            if (!rawName || !isValidEgyptianPhone(cleanPhone) || !pass) {
+                showAuthError('loginErrorBox', '⚠️ يرجى إدخال الاسم ورقم الموبايل (11 رقم) وكلمة المرور.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'جاري التحقق من بياناتك...';
+
+            try {
+                const fansList = await fetchFreshFansMap();
+                const matchedFan = fansList.find(f => normalizePhone(f.phone) === cleanPhone);
+
+                if (!matchedFan) {
+                    showAuthError('loginErrorBox', '❌ لا يوجد حساب مسجل بهذا الرقم. تأكد من الرقم أو أنشئ حساباً جديداً.');
+                    return;
+                }
+
+                const enteredNorm = normalizeArabicName(rawName);
+                const storedNorm = normalizeArabicName(matchedFan.name);
+                const nameMatches = (enteredNorm === storedNorm) || (enteredNorm.length >= 4 && storedNorm.includes(enteredNorm));
+
+                if (!nameMatches) {
+                    showAuthError('loginErrorBox', '❌ الاسم المدخل لا يطابق الاسم المسجل بهذا الرقم.');
+                    return;
+                }
+
+                if (!matchedFan.passwordHash) {
+                    pendingLegacyFan = matchedFan;
+                    document.getElementById('legacyUpgradeDesc').textContent =
+                        `أهلاً بك يا ${matchedFan.name} (تذكرة #${String(matchedFan.ticketNumber).padStart(3, '0')})! حسابك مسجل قبل التحديث الجديد. اكتب كلمة مرور الآن لتأمين حسابك والدخول.`;
+                    document.getElementById('legacyUpgradeModal').classList.remove('hidden');
+                    return;
+                }
+
+                if (sha256(pass) !== matchedFan.passwordHash) {
+                    showAuthError('loginErrorBox', '❌ كلمة المرور غير صحيحة! حاول مجدداً أو تواصل مع د. حسام لإعادة تعيينها.');
+                    return;
+                }
+
+                currentUserUid = matchedFan._key || matchedFan.uid;
+                isAdminDirectMode = false;
+                setSavedSessionUid(currentUserUid);
+                localStorage.setItem(LS_KEYS.DEVICE_REGISTERED_PHONE, cleanPhone);
+
+                document.getElementById('loginForm').reset();
+                updateAppVisibility();
+                switchTab('ticket');
+                showToast(`أهلاً بعودتك يا ${matchedFan.name}! ⚽🔥`);
+            } catch (err) {
+                console.error(err);
+                showAuthError('loginErrorBox', 'تعذر الاتصال بالسيرفر، تأكد من الإنترنت.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'دخول إلى حسابي 🚀';
+            }
+        });
+
+        async function confirmLegacyUpgrade() {
+            if (!pendingLegacyFan) return;
+            const pass = document.getElementById('legacyNewPass').value.trim();
+            if (pass.length < 4) { showToast('كلمة المرور يجب أن تكون 4 خانات على الأقل.'); return; }
+            const hash = sha256(pass);
+            const key = pendingLegacyFan._key || pendingLegacyFan.uid;
+            try {
+                if (isCloudMode && db) await db.ref('fans/' + key + '/passwordHash').set(hash);
+                else if (state.fans[key]) { state.fans[key].passwordHash = hash; saveLocalFallback(); }
+                currentUserUid = key;
+                isAdminDirectMode = false;
+                setSavedSessionUid(key);
+                localStorage.setItem(LS_KEYS.DEVICE_REGISTERED_PHONE, normalizePhone(pendingLegacyFan.phone));
+                const fName = pendingLegacyFan.name;
+                closeLegacyModal();
+                updateAppVisibility();
+                switchTab('ticket');
+                showToast(`تم تأمين حسابك والدخول بنجاح يا ${fName}! 🔐`);
+            } catch (e) { showToast('حدث خطأ أثناء حفظ كلمة المرور.'); }
+        }
+
+        function closeLegacyModal() {
+            pendingLegacyFan = null;
+            document.getElementById('legacyNewPass').value = '';
+            document.getElementById('legacyUpgradeModal').classList.add('hidden');
+        }
+
+        function openAdminDirect() {
+            isAdminDirectMode = true;
+            updateAppVisibility();
+            switchTab('admin');
+        }
+
+        function logoutCurrentUser() {
+            currentUserUid = null;
+            isAdminDirectMode = false;
+            isAdminUnlocked = false;
+            setSavedSessionUid(null);
+            document.getElementById('adminLockBox').classList.remove('hidden');
+            document.getElementById('adminPanelContent').classList.add('hidden');
+            updateAppVisibility();
+            switchAuthMode('login');
+            showToast('تم تسجيل الخروج بنجاح.');
+        }
+
+        function updateAppVisibility() {
+            const fan = getCurrentFan();
+            const gate = document.getElementById('authGateSection');
+            const appShell = document.getElementById('mainAppShell');
+
+            if (fan || isAdminDirectMode) {
+                gate.classList.add('hidden');
+                appShell.classList.remove('hidden');
+                if (!fan) {
+                    document.getElementById('barUserName').textContent = 'وضع مدير البطولة';
+                    document.getElementById('barUserTicket').textContent = 'ADMIN';
+                    document.getElementById('barUserPoints').textContent = '—';
+                    document.getElementById('barUserRank').textContent = 'إدارة';
+                    document.getElementById('profileAvatar').textContent = '⚙️';
+                }
+            } else {
+                if (currentUserUid && isInitialDataLoaded && !fan) {
+                    currentUserUid = null;
+                    setSavedSessionUid(null);
+                }
+                gate.classList.remove('hidden');
+                appShell.classList.add('hidden');
+                checkDeviceRegistrationLockUI();
+            }
+        }
+
+        /* =====================================================================
+           4. التنقل وحساب النقاط والترتيب التلقائي
+           ===================================================================== */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('view-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById('tab-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+                activeBtn.classList.remove('text-slate-300');
+            }
+        }
+
+        function setMatchFilter(filter) {
+            currentMatchFilter = filter;
+            document.querySelectorAll('.match-filter-btn').forEach(b => {
+                b.className = 'match-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-400 hover:text-white';
+            });
+            const act = document.getElementById('filter-' + filter);
+            if (act) act.className = 'match-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950';
+            renderMatchesUI();
+        }
+
+        function getPredictionEarnedPoints(match, pred) {
+            if (!match || match.status !== 'finished' || !pred) return 0;
+            const actualA = Number(match.scoreA);
+            const actualB = Number(match.scoreB);
+            const predA = Number(pred.scoreA);
+            const predB = Number(pred.scoreB);
+            if ([actualA, actualB, predA, predB].some(Number.isNaN)) return 0;
+            if (actualA === predA && actualB === predB) return 5;
+            const actualOut = actualA > actualB ? 'A' : actualB > actualA ? 'B' : 'D';
+            const predOut = predA > predB ? 'A' : predB > predA ? 'B' : 'D';
+            return actualOut === predOut ? 3 : 0;
+        }
+
+        function calculateAllFansRanked() {
+            const fans = getFansArray();
+            const preds = getPredictionsArray();
+            const matchesMap = state.matches || {};
+
+            const statsById = {};
+            fans.forEach(f => {
+                const bucket = { points: 0, exact: 0 };
+                statsById[f.uid] = bucket;
+                statsById[f._key] = bucket;
+            });
+
+            preds.forEach(p => {
+                const match = matchesMap[p.matchId];
+                if (!match || match.status !== 'finished') return;
+                const pts = getPredictionEarnedPoints(match, p);
+                if (statsById[p.uid]) {
+                    statsById[p.uid].points += pts;
+                    if (pts === 5) statsById[p.uid].exact += 1;
+                }
+            });
+
+            return fans.map(f => ({
+                ...f,
+                points: (statsById[f.uid] || {}).points || 0,
+                exactCount: (statsById[f.uid] || {}).exact || 0
+            })).sort((a, b) =>
+                b.points - a.points ||
+                b.exactCount - a.exactCount ||
+                (Number(a.ticketNumber) || 99999) - (Number(b.ticketNumber) || 99999)
+            );
+        }
+
+        /* =====================================================================
+           5. عرض الواجهات
+           ===================================================================== */
+        function refreshAllViews() {
+            updateAppVisibility();
+            renderEventSettingsUI(false);
+            renderGateStats();
+            renderTicketAndFansUI();
+            renderMatchesUI();
+            renderLeaderboard();
+            renderWinnerBanner();
+            renderAdminDashboard();
+            updateAdminLockUI();
+        }
+
+        function renderGateStats() {
+            document.getElementById('gateFansCount').textContent = getFansArray().length;
+            document.getElementById('gateMatchesCount').textContent = getMatchesArray().length;
+        }
+
+        function renderEventSettingsUI(forceForm) {
+            const cfg = state.eventSettings || DEFAULT_EVENT_SETTINGS;
+            const arDate = formatIsoDateToArabic(cfg.dateIso);
+
+            document.getElementById('headerEventTitle').textContent = cfg.title;
+            document.getElementById('headerEventDate').textContent = arDate;
+            document.getElementById('headerEventTime').textContent = cfg.timeText;
+            document.getElementById('headerEventVenue').textContent = cfg.venue;
+            document.getElementById('countdownTitle').textContent = cfg.title;
+            document.getElementById('ticketEventTitle').textContent = cfg.title + ' • ' + cfg.venue;
+            document.getElementById('ticketEventDate').textContent = arDate;
+
+            if (forceForm || document.activeElement.tagName !== 'INPUT') {
+                const t = document.getElementById('setEventTitle');
+                if (t) {
+                    t.value = cfg.title || '';
+                    document.getElementById('setEventDateIso').value = cfg.dateIso || '';
+                    document.getElementById('setEventTime').value = cfg.timeText || '';
+                    document.getElementById('setEventVenue').value = cfg.venue || '';
+                }
+            }
+        }
+
+        function updateCountdown() {
+            const cfg = state.eventSettings || DEFAULT_EVENT_SETTINGS;
+            if (!cfg.dateIso) return;
+            const parts = cfg.dateIso.split('-');
+            if (parts.length !== 3) return;
+            const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 15, 0, 0).getTime();
+            const diff = Math.max(0, target - Date.now());
+            document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        function renderTicketAndFansUI() {
+            const ranked = calculateAllFansRanked();
+            const fansData = getFansArray();
+            document.getElementById('totalFansCount').textContent = fansData.length;
+            document.getElementById('totalPredsCount').textContent = getPredictionsArray().length;
+
+            const fan = getCurrentFan();
+            const ticketWrap = document.getElementById('vipTicketWrapper');
+            const adminNotice = document.getElementById('adminNoTicketNotice');
+
+            if (fan) {
+                ticketWrap.classList.remove('hidden');
+                adminNotice.classList.add('hidden');
+                const rankIdx = ranked.findIndex(r => r.uid === fan.uid || r._key === fan._key);
+                const myStats = rankIdx > -1 ? ranked[rankIdx] : { points: 0 };
+                const serial = '#' + String(fan.ticketNumber || 1).padStart(3, '0');
+
+                document.getElementById('barUserName').textContent = fan.name;
+                document.getElementById('barUserTicket').textContent = serial;
+                document.getElementById('barUserPoints').textContent = `${myStats.points} نقطة`;
+                document.getElementById('barUserRank').textContent = rankIdx > -1 ? `#${rankIdx + 1}` : '#-';
+                document.getElementById('profileAvatar').textContent = fan.name.trim().charAt(0);
+
+                document.getElementById('ticketFanName').textContent = fan.name;
+                document.getElementById('ticketSerial').textContent = serial;
+                document.getElementById('ticketFanTeam').textContent = fan.team || 'جمهور سعود';
+                document.getElementById('ticketFanPoints').textContent = `${myStats.points} نقطة`;
+                document.getElementById('ticketFanPhone').textContent = maskPhone(fan.phone);
+                document.getElementById('ticketBarcodeSvg').innerHTML = generateBarcodeSVG(`${serial}-${fan.phone}`);
+            } else {
+                ticketWrap.classList.add('hidden');
+                adminNotice.classList.remove('hidden');
+            }
+
+            const listEl = document.getElementById('recentFansList');
+            if (fansData.length === 0) {
+                listEl.innerHTML = '<p class="text-slate-500 text-center py-6">لا يوجد مسجلون بعد.</p>';
+                return;
+            }
+            const latest = [...fansData].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 20);
+            listEl.innerHTML = latest.map(f => `
+                <div class="flex items-center justify-between bg-slate-950/75 border border-slate-800/80 px-3 py-2 rounded-xl">
+                    <div class="min-w-0">
+                        <span class="font-bold text-white block truncate">${escapeHTML(f.name)}</span>
+                        <span class="text-[10px] text-slate-400">يشجع: <span class="text-emerald-400 font-semibold">${escapeHTML(f.team || '—')}</span></span>
+                    </div>
+                    <span class="text-[11px] font-black bg-amber-500/15 text-amber-300 border border-amber-500/25 px-2.5 py-1 rounded-lg shrink-0">
+                        #${String(f.ticketNumber || 0).padStart(3, '0')}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function renderWinnerBanner() {
+            const w = state.winner;
+            const banner = document.getElementById('winnerBanner');
+            if (w && w.name) {
+                document.getElementById('winnerNameDisplay').textContent = `${w.name} (تذكرة #${w.ticketNumber})`;
+                document.getElementById('winnerDetailsDisplay').textContent = `العمر: ${w.age} سنة • يشجع فريق: ${w.team}`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function renderMatchesUI() {
+            const container = document.getElementById('matchesList');
+            let matchesData = getMatchesArray();
+
+            if (currentMatchFilter === 'open') matchesData = matchesData.filter(m => m.status !== 'finished');
+            else if (currentMatchFilter === 'finished') matchesData = matchesData.filter(m => m.status === 'finished');
+
+            if (matchesData.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card rounded-3xl p-10 text-center space-y-2">
+                        <div class="text-4xl">⚽</div>
+                        <h3 class="text-base font-extrabold text-white">لا توجد مباريات في هذا القسم حالياً</h3>
+                        <p class="text-xs text-slate-400">بمجرد نشر اللجنة المنظمة لأي مباراة ستظهر هنا فوراً لتبدأ توقعاتك!</p>
+                    </div>`;
+                return;
+            }
+
+            const focusedId = document.activeElement ? document.activeElement.id : null;
+            const focusedVal = document.activeElement ? document.activeElement.value : null;
+            const fan = getCurrentFan();
+            const allPreds = getPredictionsArray();
+
+            container.innerHTML = matchesData.map(match => {
+                const myPred = fan ? (state.predictions[`${match.id}_${fan.uid}`] || state.predictions[`${match.id}_${fan._key}`] || null) : null;
+                const isFinished = match.status === 'finished';
+                const isLocked = match.status === 'locked' || isFinished;
+                const matchPreds = allPreds.filter(p => p.matchId === match.id);
+
+                let votesA = 0, votesD = 0, votesB = 0;
+                matchPreds.forEach(p => {
+                    const a = Number(p.scoreA), b = Number(p.scoreB);
+                    if (a > b) votesA++; else if (b > a) votesB++; else votesD++;
+                });
+                const totalV = matchPreds.length || 1;
+                const pctA = Math.round((votesA / totalV) * 100);
+                const pctD = Math.round((votesD / totalV) * 100);
+                const pctB = Math.max(0, 100 - pctA - pctD);
+
+                const savedA = myPred && myPred.scoreA !== undefined ? myPred.scoreA : '';
+                const savedB = myPred && myPred.scoreB !== undefined ? myPred.scoreB : '';
+
+                let statusBadge = '<span class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-[10px] font-black">🟢 مفتوحة للتوقع</span>';
+                if (match.status === 'locked') statusBadge = '<span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full text-[10px] font-black">🔒 مغلقة (جارية)</span>';
+                else if (isFinished) statusBadge = '<span class="bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full text-[10px] font-black">🏁 انتهت</span>';
+
+                let resultSection = '';
+                if (isFinished) {
+                    const earned = getPredictionEarnedPoints(match, myPred);
+                    let pill = '<span class="bg-slate-800 text-slate-400 px-3 py-1 rounded-full font-bold">لم تتوقع هذه المباراة</span>';
+                    if (myPred) {
+                        if (earned === 5) pill = '<span class="bg-amber-500/20 text-amber-300 border border-amber-400/50 px-3 py-1 rounded-full font-black">نتيجة دقيقة (+5 نقاط) 🔥</span>';
+                        else if (earned === 3) pill = '<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full font-extrabold">توقع صحيح (+3 نقاط) 🎯</span>';
+                        else pill = '<span class="bg-red-500/20 text-red-300 px-3 py-1 rounded-full font-bold">حظ أوفر (0 نقطة)</span>';
+                    }
+                    resultSection = `
+                        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-slate-200">
+                                النتيجة النهائية: <strong class="text-amber-400 text-sm">${escapeHTML(match.teamA)} (${match.scoreA}) - (${match.scoreB}) ${escapeHTML(match.teamB)}</strong>
+                            </span>
+                            ${pill}
+                        </div>`;
+                }
+
+                return `
+                    <div class="glass-card rounded-3xl p-4 sm:p-5 border ${myPred ? 'border-amber-400/35' : 'border-slate-800/90'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="bg-slate-950 px-3 py-1 rounded-full border border-slate-800 text-amber-300 text-[11px] font-bold">${escapeHTML(match.round)}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] text-slate-400 font-semibold">👥 ${matchPreds.length} متوقع</span>
+                                ${statusBadge}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-11 items-center text-center gap-2 my-4">
+                            <div class="col-span-4 font-display text-sm sm:text-lg font-extrabold text-white break-words leading-snug">${escapeHTML(match.teamA)}</div>
+                            <div class="col-span-3 flex items-center justify-center gap-1.5" dir="ltr">
+                                <input type="number" id="pred-a-${match.id}" min="0" max="30" value="${savedA}" ${isLocked ? 'disabled' : ''} placeholder="-"
+                                    class="w-11 sm:w-12 h-12 text-center font-display text-xl font-black bg-slate-950 border-2 ${myPred ? 'border-amber-400 text-amber-300' : 'border-slate-700 text-white'} rounded-xl outline-none focus:border-amber-400 disabled:opacity-60">
+                                <span class="font-black text-slate-500 text-lg">:</span>
+                                <input type="number" id="pred-b-${match.id}" min="0" max="30" value="${savedB}" ${isLocked ? 'disabled' : ''} placeholder="-"
+                                    class="w-11 sm:w-12 h-12 text-center font-display text-xl font-black bg-slate-950 border-2 ${myPred ? 'border-amber-400 text-amber-300' : 'border-slate-700 text-white'} rounded-xl outline-none focus:border-amber-400 disabled:opacity-60">
+                            </div>
+                            <div class="col-span-4 font-display text-sm sm:text-lg font-extrabold text-white break-words leading-snug">${escapeHTML(match.teamB)}</div>
+                        </div>
+
+                        ${matchPreds.length > 0 ? `
+                            <div class="mb-3">
+                                <div class="flex justify-between text-[10px] text-slate-400 font-bold mb-1">
+                                    <span>${escapeHTML(match.teamA)} ${pctA}%</span>
+                                    <span>تعادل ${pctD}%</span>
+                                    <span>${escapeHTML(match.teamB)} ${pctB}%</span>
+                                </div>
+                                <div class="w-full h-1.5 rounded-full overflow-hidden flex bg-slate-800">
+                                    <div style="width:${pctA}%" class="bg-amber-400"></div>
+                                    <div style="width:${pctD}%" class="bg-slate-500"></div>
+                                    <div style="width:${pctB}%" class="bg-emerald-400"></div>
+                                </div>
+                            </div>` : ''}
+
+                        ${!isLocked ? `
+                            <div class="pt-2 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2">
+                                <span class="text-[11px] text-slate-400">
+                                    ${myPred ? `توقعك المحفوظ: <strong class="text-amber-300">${escapeHTML(match.teamA)} ${myPred.scoreA} - ${myPred.scoreB} ${escapeHTML(match.teamB)}</strong>` : 'اكتب عدد الأهداف لكل فريق ثم اضغط حفظ'}
+                                </span>
+                                <button type="button" onclick="submitScorePrediction('${match.id}')"
+                                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-black transition ${myPred ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-110 text-slate-950 shadow-lg'}">
+                                    ${myPred ? 'تعديل توقعي ✏️' : 'تأكيد وحفظ التوقع 🎯'}
+                                </button>
+                            </div>` : (!isFinished ? `
+                            <div class="text-center text-[11px] text-amber-300/90 font-bold pt-2 border-t border-slate-800/70">
+                                ${myPred ? `توقعك المسجل قبل الإغلاق: ${escapeHTML(match.teamA)} ${myPred.scoreA} - ${myPred.scoreB} ${escapeHTML(match.teamB)}` : 'تم إغلاق باب التوقعات لهذه المباراة'}
+                            </div>` : '')}
+                        ${resultSection}
+                    </div>`;
+            }).join('');
+
+            if (focusedId && document.getElementById(focusedId)) {
+                const el = document.getElementById(focusedId);
+                el.focus();
+                if (focusedVal !== null) el.value = focusedVal;
+            }
+        }
+
+        async function submitScorePrediction(matchId) {
+            const fan = getCurrentFan();
+            if (!fan) { showToast('سجّل دخولك بحساب مشجع لتتمكن من إرسال توقعك!'); return; }
+            const match = state.matches[matchId];
+            if (!match || match.status === 'finished' || match.status === 'locked') {
+                showToast('عذراً، تم إغلاق التوقعات لهذه المباراة.');
+                return;
+            }
+            const rawA = toEnglishDigits(document.getElementById(`pred-a-${matchId}`).value).trim();
+            const rawB = toEnglishDigits(document.getElementById(`pred-b-${matchId}`).value).trim();
+            if (rawA === '' || rawB === '') { showToast('اكتب عدد الأهداف لكلا الفريقين أولاً (مثلاً 2 و 1).'); return; }
+            const scoreA = parseInt(rawA, 10), scoreB = parseInt(rawB, 10);
+            if (Number.isNaN(scoreA) || Number.isNaN(scoreB) || scoreA < 0 || scoreB < 0 || scoreA > 30 || scoreB > 30) {
+                showToast('يرجى إدخال أرقام أهداف صحيحة.');
+                return;
+            }
+            const predId = `${matchId}_${fan.uid}`;
+            const predObj = { id: predId, matchId, uid: fan.uid, fanName: fan.name, scoreA, scoreB, updatedAt: Date.now() };
+            try {
+                if (isCloudMode && db) await db.ref('predictions/' + predId).set(predObj);
+                else { state.predictions[predId] = predObj; saveLocalFallback(); }
+                showToast(`تم حفظ توقعك (${match.teamA} ${scoreA} - ${scoreB} ${match.teamB}) بنجاح! 🎯`);
+            } catch (err) { showToast('تعذر حفظ التوقع، تحقق من اتصالك بالإنترنت.'); }
+        }
+
+        function renderLeaderboard() {
+            const ranked = calculateAllFansRanked();
+            const podiumGrid = document.getElementById('podiumGrid');
+            const tbody = document.getElementById('leaderboardBody');
+            const q = normalizeArabicName(document.getElementById('leaderboardSearch')?.value || '');
+
+            if (ranked.length === 0) {
+                podiumGrid.innerHTML = '<div class="col-span-3 text-center text-xs text-slate-500 py-4">ستظهر أسماء المتصدرين هنا فور بدء الدوري</div>';
+            } else {
+                const [top1, top2, top3] = ranked;
+                const cardHtml = (fan, rank, heightClass, ringColor, medal) => {
+                    if (!fan) return `<div class="opacity-30 text-center text-xs text-slate-500 pb-4">—</div>`;
+                    return `
+                        <div class="flex flex-col items-center text-center">
+                            <div class="text-2xl sm:text-3xl mb-1">${medal}</div>
+                            <div class="text-xs sm:text-sm font-black text-white line-clamp-1 max-w-full px-1">${escapeHTML(fan.name)}</div>
+                            <div class="text-[10px] text-amber-300 font-bold mb-1.5">${fan.points} نقطة</div>
+                            <div class="w-full ${heightClass} rounded-t-2xl bg-gradient-to-b ${ringColor} flex flex-col items-center justify-center border-t border-x border-white/15 shadow-lg px-1">
+                                <span class="font-display text-xl sm:text-2xl font-black text-white">#${rank}</span>
+                                <span class="text-[9px] text-white/80 font-bold">${fan.exactCount} دقيق</span>
+                            </div>
+                        </div>`;
+                };
+                podiumGrid.innerHTML =
+                    cardHtml(top2, 2, 'h-20 sm:h-24', 'from-slate-500/40 to-slate-800/80', '🥈') +
+                    cardHtml(top1, 1, 'h-28 sm:h-32', 'from-amber-500/60 to-amber-900/80', '🥇') +
+                    cardHtml(top3, 3, 'h-16 sm:h-20', 'from-orange-700/50 to-slate-900/80', '🥉');
+            }
+
+            const filtered = q ? ranked.filter(f => normalizeArabicName(f.name).includes(q) || normalizeArabicName(f.team).includes(q)) : ranked;
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-500">لا توجد نتائج مطابقة للبحث</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map(fan => {
+                const actualRank = ranked.findIndex(r => r.uid === fan.uid) + 1;
+                const medal = actualRank === 1 ? '🥇' : actualRank === 2 ? '🥈' : actualRank === 3 ? '🥉' : `#${actualRank}`;
+                const isMe = currentUserUid && (fan.uid === currentUserUid || fan._key === currentUserUid);
+                return `
+                    <tr class="${isMe ? 'bg-amber-500/15' : 'hover:bg-slate-900/50'} transition">
+                        <td class="py-3 px-2 font-black text-amber-400">${medal}</td>
+                        <td class="py-3 px-2 font-bold text-white">
+                            <span>${escapeHTML(fan.name)}</span>
+                            ${isMe ? '<span class="text-[10px] bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded mr-1 font-black">أنت</span>' : ''}
+                            <span class="block sm:hidden text-[10px] text-slate-400">${escapeHTML(fan.team || '')}</span>
+                        </td>
+                        <td class="py-3 px-2 text-slate-300 text-xs hidden sm:table-cell">${escapeHTML(fan.team || '—')}</td>
+                        <td class="py-3 px-2 text-center text-xs font-bold text-sky-300">${fan.exactCount}</td>
+                        <td class="py-3 px-2 text-center">
+                            <span class="bg-slate-950 border border-slate-700 text-emerald-400 font-black px-3 py-1 rounded-xl text-xs sm:text-sm">${fan.points}</span>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        /* =====================================================================
+           6. لوحة تحكم مدير البطولة
+           ===================================================================== */
+        function updateAdminLockUI() {
+            const title = document.getElementById('adminLockTitle');
+            const desc = document.getElementById('adminLockDesc');
+            const btn = document.getElementById('unlockAdminBtn');
+            if (state.adminPinHash) {
+                title.textContent = 'دخول مدير البطولة (د. حسام عبدالرحمن)';
+                desc.textContent = 'أدخل الرمز السري الخاص بك للتحكم في المباريات والقرعة والجماهير.';
+                btn.textContent = 'دخول للوحة الإدارة 🔓';
+            } else {
+                title.textContent = 'تعيين رمز الحماية للمدير لأول مرة';
+                desc.textContent = 'اكتب رمزاً سرياً قوياً (4 أرقام أو أكثر) لإغلاق لوحة الإدارة باسمك للأبد.';
+                btn.textContent = 'حفظ الرمز ودخول الإدارة 🔐';
+            }
+        }
+
+        document.getElementById('adminUnlockForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin.length < 4) { showToast('الرمز السري يجب أن يكون 4 خانات على الأقل.'); return; }
+            const pinHash = sha256(pin);
+            if (isCloudMode && db) {
+                const snap = await db.ref('meta/adminPinHash').once('value');
+                state.adminPinHash = snap.val() || null;
+            }
+            if (!state.adminPinHash) {
+                if (isCloudMode && db) await db.ref('meta/adminPinHash').set(pinHash);
+                else { state.adminPinHash = pinHash; saveLocalFallback(); }
+                openAdminPanel();
+                showToast('تم قفل لوحة التحكم برمزك السري بنجاح يا د. حسام! 🔐');
+                return;
+            }
+            if (pinHash === state.adminPinHash) {
+                openAdminPanel();
+                showToast('أهلاً بك يا د. حسام في لوحة تحكم البطولة!');
+            } else {
+                showToast('❌ الرمز السري غير صحيح! هذه اللوحة لمدير البطولة فقط.');
+            }
+        });
+
+        function openAdminPanel() {
+            isAdminUnlocked = true;
+            document.getElementById('adminLockBox').classList.add('hidden');
+            document.getElementById('adminPanelContent').classList.remove('hidden');
+            document.getElementById('adminPinInput').value = '';
+            renderAdminDashboard();
+            renderEventSettingsUI(true);
+        }
+
+        function lockAdminPanel() {
+            isAdminUnlocked = false;
+            document.getElementById('adminLockBox').classList.remove('hidden');
+            document.getElementById('adminPanelContent').classList.add('hidden');
+            showToast('تم قفل لوحة الإدارة.');
+        }
+
+        function renderAdminDashboard() {
+            if (!isAdminUnlocked) return;
+            const fans = getFansArray();
+            const matches = getMatchesArray();
+            const preds = getPredictionsArray();
+            document.getElementById('admStatFans').textContent = fans.length;
+            document.getElementById('admStatMatches').textContent = matches.length;
+            document.getElementById('admStatPreds').textContent = preds.length;
+            document.getElementById('admStatFinished').textContent = matches.filter(m => m.status === 'finished').length;
+            renderAdminMatches();
+            renderAdminFans();
+            renderAdminWinnerPrivate();
+        }
+
+        function renderAdminWinnerPrivate() {
+            const box = document.getElementById('adminWinnerPrivateBox');
+            const txt = document.getElementById('adminWinnerPrivateText');
+            const w = state.winner;
+            if (w && w.name) {
+                txt.textContent = `${w.name} | تذكرة #${w.ticketNumber} | الموبايل: ${w.phone || 'غير مسجل'} | الفريق: ${w.team}`;
+                box.classList.remove('hidden');
+            } else { box.classList.add('hidden'); }
+        }
+
+        document.getElementById('eventSettingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const settings = {
+                title: document.getElementById('setEventTitle').value.trim(),
+                dateIso: document.getElementById('setEventDateIso').value.trim(),
+                timeText: document.getElementById('setEventTime').value.trim(),
+                venue: document.getElementById('setEventVenue').value.trim(),
+                updatedAt: Date.now()
+            };
+            try {
+                if (isCloudMode && db) await db.ref('meta/eventSettings').set(settings);
+                else { state.eventSettings = settings; saveLocalFallback(); }
+                renderEventSettingsUI(true);
+                showToast('تم تحديث موعد المباراة والتذكرة والعد التنازلي عند جميع الجماهير! 🎟️');
+            } catch (err) { showToast('تعذر حفظ الموعد، تحقق من الاتصال.'); }
+        });
+
+        document.getElementById('drawRaffleBtn').addEventListener('click', () => {
+            const fans = getFansArray();
+            if (fans.length === 0) { showToast('لا يوجد مشجعون مسجلون في القرعة حتى الآن!'); return; }
+            const drumBox = document.getElementById('raffleDrumBox');
+            const drumName = document.getElementById('raffleDrumName');
+            const btn = document.getElementById('drawRaffleBtn');
+            drumBox.classList.remove('hidden');
+            btn.disabled = true;
+
+            let ticks = 0;
+            const interval = setInterval(async () => {
+                const rand = fans[Math.floor(Math.random() * fans.length)];
+                drumName.textContent = `${rand.name} (#${String(rand.ticketNumber).padStart(3, '0')})`;
+                ticks++;
+                if (ticks >= 22) {
+                    clearInterval(interval);
+                    const winner = fans[Math.floor(Math.random() * fans.length)];
+                    const winObj = {
+                        name: winner.name,
+                        age: winner.age || '',
+                        team: winner.team || '',
+                        phone: winner.phone || '',
+                        ticketNumber: String(winner.ticketNumber || 1).padStart(3, '0'),
+                        drawnAt: Date.now()
+                    };
+                    if (isCloudMode && db) await db.ref('meta/winner').set(winObj);
+                    else { state.winner = winObj; saveLocalFallback(); }
+                    drumName.textContent = `🎉 ${winner.name} (#${winObj.ticketNumber}) 🎉`;
+                    btn.disabled = false;
+                    showToast(`🎉 مبروك! الفائز بالقرعة هو: ${winner.name} — ظهر الإعلان للجميع الآن!`);
+                }
+            }, 90);
+        });
+
+        document.getElementById('clearWinnerBtn').addEventListener('click', async () => {
+            if (isCloudMode && db) await db.ref('meta/winner').remove();
+            else { state.winner = null; saveLocalFallback(); }
+            document.getElementById('raffleDrumBox').classList.add('hidden');
+            showToast('تم إخفاء إعلان الفائز من المنصة.');
+        });
+
+        document.getElementById('addMatchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const teamA = document.getElementById('teamAInput').value.trim();
+            const teamB = document.getElementById('teamBInput').value.trim();
+            const round = document.getElementById('matchRoundInput').value.trim();
+            if (!teamA || !teamB || !round) return;
+            const id = 'match_' + Date.now();
+            const matchObj = { id, teamA, teamB, round, status: 'upcoming', scoreA: null, scoreB: null, createdAt: Date.now() };
+            try {
+                if (isCloudMode && db) await db.ref('matches/' + id).set(matchObj);
+                else { state.matches[id] = matchObj; saveLocalFallback(); }
+                document.getElementById('addMatchForm').reset();
+                showToast(`تم نشر مباراة (${teamA} × ${teamB}) عند جميع الجماهير الآن! ⚽`);
+            } catch (err) { showToast('حدث خطأ أثناء نشر المباراة.'); }
+        });
+
+        function renderAdminMatches() {
+            const container = document.getElementById('adminMatchesList');
+            const matches = getMatchesArray();
+            if (matches.length === 0) {
+                container.innerHTML = '<p class="text-slate-500 text-xs">لا توجد مباريات مضافة حالياً.</p>';
+                return;
+            }
+            container.innerHTML = matches.map(m => {
+                const curA = m.scoreA !== undefined && m.scoreA !== null ? m.scoreA : '';
+                const curB = m.scoreB !== undefined && m.scoreB !== null ? m.scoreB : '';
+                const isLocked = m.status === 'locked';
+                return `
+                    <div class="bg-slate-950/90 border border-slate-800 p-4 rounded-2xl space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-extrabold text-white">${escapeHTML(m.teamA)} × ${escapeHTML(m.teamB)}</span>
+                            <span class="text-xs text-amber-300 font-bold">${escapeHTML(m.round)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800" dir="ltr">
+                                <span class="text-xs text-slate-300 font-bold">${escapeHTML(m.teamA)}</span>
+                                <input type="number" id="admin-score-a-${m.id}" min="0" max="50" value="${curA}" placeholder="0"
+                                    class="w-11 text-center bg-slate-950 border border-slate-700 rounded-lg py-1 text-sm font-black text-amber-400 outline-none">
+                                <span class="text-slate-500 font-bold">:</span>
+                                <input type="number" id="admin-score-b-${m.id}" min="0" max="50" value="${curB}" placeholder="0"
+                                    class="w-11 text-center bg-slate-950 border border-slate-700 rounded-lg py-1 text-sm font-black text-amber-400 outline-none">
+                                <span class="text-xs text-slate-300 font-bold">${escapeHTML(m.teamB)}</span>
+                            </div>
+                            <button type="button" onclick="saveMatchScoreResult('${m.id}')" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                                ${m.status === 'finished' ? 'تحديث النتيجة ✅' : 'اعتماد النتيجة وحساب النقاط'}
+                            </button>
+                            ${m.status !== 'finished' ? `
+                                <button type="button" onclick="toggleMatchLock('${m.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${isLocked ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-amber-300'}">
+                                    ${isLocked ? '🔓 فتح التوقعات' : '🔒 قفل التوقعات'}
+                                </button>` : ''}
+                            <button type="button" onclick="deleteMatch('${m.id}')" class="mr-auto px-3 py-2 rounded-xl text-xs font-bold bg-red-950/70 text-red-400 hover:bg-red-900">
+                                حذف
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function toggleMatchLock(matchId) {
+            const m = state.matches[matchId];
+            if (!m) return;
+            const nextStatus = m.status === 'locked' ? 'upcoming' : 'locked';
+            if (isCloudMode && db) await db.ref(`matches/${matchId}/status`).set(nextStatus);
+            else { state.matches[matchId].status = nextStatus; saveLocalFallback(); }
+            showToast(nextStatus === 'locked' ? 'تم قفل التوقعات لهذه المباراة 🔒' : 'تم فتح باب التوقعات مجدداً 🔓');
+        }
+
+        async function saveMatchScoreResult(matchId) {
+            const rawA = toEnglishDigits(document.getElementById(`admin-score-a-${matchId}`).value).trim();
+            const rawB = toEnglishDigits(document.getElementById(`admin-score-b-${matchId}`).value).trim();
+            if (rawA === '' || rawB === '') { showToast('أدخل أهداف الفريقين أولاً لاعتماد النتيجة.'); return; }
+            const scoreA = parseInt(rawA, 10), scoreB = parseInt(rawB, 10);
+            const updates = { status: 'finished', scoreA, scoreB };
+            if (isCloudMode && db) await db.ref('matches/' + matchId).update(updates);
+            else { Object.assign(state.matches[matchId], updates); saveLocalFallback(); }
+            showToast(`تم اعتماد النتيجة (${scoreA} - ${scoreB}) واحتساب النقاط وترتيب الجماهير تلقائياً! 🏆`);
+        }
+
+        async function deleteMatch(matchId) {
+            if (!confirm('هل أنت متأكد من حذف هذه المباراة نهائياً؟')) return;
+            if (isCloudMode && db) await db.ref('matches/' + matchId).remove();
+            else { delete state.matches[matchId]; saveLocalFallback(); }
+            showToast('تم حذف المباراة.');
+        }
+
+        function renderAdminFans() {
+            const container = document.getElementById('adminFansList');
+            const q = normalizeArabicName(document.getElementById('adminFansSearch')?.value || '');
+            const ranked = calculateAllFansRanked();
+
+            const filtered = q ? ranked.filter(f =>
+                normalizeArabicName(f.name).includes(q) ||
+                normalizePhone(f.phone).includes(toEnglishDigits(q)) ||
+                String(f.ticketNumber || '').includes(toEnglishDigits(q))
+            ) : ranked;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-slate-500 text-xs text-center py-4">لا يوجد مشجعون مطابقون للبحث.</p>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(f => {
+                const safeKey = encodeURIComponent(f._key);
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/85 border border-slate-800 px-3.5 py-2.5 rounded-2xl text-xs">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="bg-amber-500/20 text-amber-300 font-black px-2 py-0.5 rounded-md text-[10px]">#${String(f.ticketNumber || 0).padStart(3, '0')}</span>
+                                <span class="font-extrabold text-white">${escapeHTML(f.name)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">
+                                📱 <span dir="ltr" class="text-slate-200 font-bold">${escapeHTML(f.phone || 'بدون رقم')}</span>
+                                • ${escapeHTML(f.team || '—')}
+                                • <span class="text-emerald-400 font-bold">${f.points} نقطة</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="adminResetFanPass('${safeKey}')"
+                                class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-2.5 py-1.5 rounded-lg text-[11px]">
+                                🔑 تغيير كلمة السر
+                            </button>
+                            <button type="button" onclick="adminDeleteFan('${safeKey}')"
+                                class="bg-red-950/70 hover:bg-red-900 text-red-300 font-bold px-2.5 py-1.5 rounded-lg text-[11px]">
+                                🗑️ حذف
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function adminDeleteFan(encodedKey) {
+            const fanKey = decodeURIComponent(encodedKey);
+            const fanObj = state.fans[fanKey];
+            const fanName = fanObj ? fanObj.name : fanKey;
+            if (!confirm(`هل تريد حذف حساب المشجع «${fanName}» نهائياً من المنصة والقرعة؟`)) return;
+            try {
+                if (isCloudMode && db) await db.ref('fans/' + fanKey).remove();
+                else { delete state.fans[fanKey]; saveLocalFallback(); }
+                showToast(`تم حذف حساب «${fanName}» بنجاح.`);
+            } catch (e) { showToast('تعذر حذف الحساب.'); }
+        }
+
+        async function adminResetFanPass(encodedKey) {
+            const fanKey = decodeURIComponent(encodedKey);
+            const fanObj = state.fans[fanKey];
+            const fanName = fanObj ? fanObj.name : fanKey;
+            const newPass = prompt(`اكتب كلمة مرور جديدة للمشجع «${fanName}» (4 خانات على الأقل):`);
+            if (!newPass) return;
+            if (newPass.trim().length < 4) { showToast('كلمة المرور يجب أن تكون 4 خانات على الأقل.'); return; }
+            const hash = sha256(newPass.trim());
+            if (isCloudMode && db) await db.ref(`fans/${fanKey}/passwordHash`).set(hash);
+            else if (state.fans[fanKey]) { state.fans[fanKey].passwordHash = hash; saveLocalFallback(); }
+            showToast(`تم تحديث كلمة مرور «${fanName}» بنجاح! 🔑`);
+        }
+
+        function exportFansCSV() {
+            const ranked = calculateAllFansRanked();
+            if (ranked.length === 0) { showToast('لا يوجد مشجعون لتصديرهم بعد.'); return; }
+            const headers = ['رقم التذكرة', 'الاسم', 'رقم الموبايل', 'العمر', 'الفريق', 'النقاط', 'التوقعات الدقيقة'];
+            const rows = ranked.map(f => [
+                `#${String(f.ticketNumber || 0).padStart(3, '0')}`,
+                `"${String(f.name || '').replace(/"/g, '""')}"`,
+                `"${String(f.phone || '')}"`,
+                f.age || '',
+                `"${String(f.team || '').replace(/"/g, '""')}"`,
+                f.points,
+                f.exactCount
+            ].join(','));
+            const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'جماهير-دوري-مركز-شباب-سعود.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل كشف الجماهير بصيغة Excel/CSV 📥');
+        }
+
+        document.getElementById('changePinBtn').addEventListener('click', async () => {
+            const newPin = document.getElementById('newAdminPinInput').value.trim();
+            if (newPin.length < 4) { showToast('الرمز الجديد يجب أن يكون 4 خانات على الأقل.'); return; }
+            const hash = sha256(newPin);
+            if (isCloudMode && db) await db.ref('meta/adminPinHash').set(hash);
+            else { state.adminPinHash = hash; saveLocalFallback(); }
+            document.getElementById('newAdminPinInput').value = '';
+            showToast('تم تغيير الرمز السري للوحة الإدارة بنجاح! 🔑');
+        });
+
+        /* =====================================================================
+           7. التشغيل الأولي
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            const ua = navigator.userAgent || '';
+            if (/FBAN|FBAV|Instagram|Messenger/i.test(ua)) {
+                document.getElementById('fbBrowserTip').classList.remove('hidden');
+            }
+            const hasPrevDeviceReg = !!localStorage.getItem(LS_KEYS.DEVICE_REGISTERED_PHONE);
+            switchAuthMode(hasPrevDeviceReg ? 'login' : 'register');
+            updateCountdown();
+            initDatabase();
+        });
+    </script>
+</body>
+</html>
